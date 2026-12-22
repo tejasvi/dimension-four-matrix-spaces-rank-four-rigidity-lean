@@ -1,8 +1,10 @@
-# PaperIV Lean record (version 1): declaration map
+# PaperIV Lean record (version 2): declaration map
 
 For each module of `lean/PaperIV/` (in a dependency order): its topic and every declaration, with its
 docstring. "line N" refers to the paper's `main.tex`. See `README.md` for the
-summary by theorem and for the named hypotheses.
+summary by theorem and for the named inputs. Docstrings of version-1 modules describe version 1; where they call an
+item not formalized or a named hypothesis that remains unproved, `PaperIV/NoNamedInput.lean` and `PaperIV/AnyFieldSR.lean` (the last
+two sections) supersede them.
 
 ## `PaperIV/MultilinDefs.lean`: Matrices of multilinear forms (`main.tex` lines 68–72)
 
@@ -333,3 +335,29 @@ summary by theorem and for the named hypotheses.
 | `PaperIV.PR_consequences_uncond` | theorem | **Theorem 1.3(1), partition-rank part** (`main.tex` lines 139–143), with no named hypotheses: over `F_q`, for an `𝓜_d`-matrix with `k = CR(M) ≤ q`: `PR = 1` at `k = 1`; for `2 ≤ k ≤ q`, `PR ≤ 4k − δ_M(k)` (`d = 2`), `PR ≤ 2^d k − d δ_M(k)` (`d ≥ 3`), and `PR < 2^d k` (`d ≥ 2`). |
 
 Total: 203 declarations in 25 modules.
+
+## `PaperIV/NoNamedInput.lean`: Theorem 1.2(2) with no named input (version 2; `main.tex` lines 117–125)
+
+The modules included from the Paper VII Lean record (`lean/PaperIII`, `lean/PaperVI`, `lean/PaperVII`) are documented in that record.
+
+| Declaration | Kind | Docstring |
+|---|---|---|
+| `PaperIV.crk_top_one` | theorem | The full `1 × 1` matrix space has commutative rank `1`. |
+| `PaperIV.ncrk_le_16_final` | theorem | **`M(10) ≤ 16`** (Theorem 1.2 (2)) over every infinite field: from `M(11) ≤ 17` (Paper VI, Theorem 1.1 (2)) by adding a `1 × 1` block. |
+| `PaperIV.h12Base'_holds` | theorem | **The named input `H12Base'` holds** over every infinite field. |
+| `PaperIV.h12Base_holds` | theorem | **The named input `H12Base` holds** over every infinite field. |
+| `PaperIV.ncrk_le_H12s_final` | theorem | **`M(r) ≤ H*_12(r)`** (Theorem 1.2 (2)) over every infinite field, with no named input. |
+| `PaperIV.Mmax_le_H12s_final` | theorem | **`M(r) ≤ H*_12(r)`** for Paper III's `M(r)` (`Mmax`), with no named input. |
+| `PaperIV.Mmax_ten_le_final` | theorem | `M(10) ≤ 16` for Paper III's `M(r)` (`Mmax`). |
+| `PaperIV.Mmax_nine_eq_final` | theorem | **`M(9) = 14`** (Theorem 1.2 (2)) for Paper III's `M(r)`: `X(2, 5) ⊕ L₃` has `crk = 9` and `ncrk = 14`. |
+| `PaperIV.Mmax_ten_eq_final` | theorem | **`M(10) = 16`** (Theorem 1.2 (2)) for Paper III's `M(r)`: `X(2, 5) ⊕ L₄` has `crk = 10` and `ncrk = 16`. |
+| `PaperIV.le_Mmax_dim3` | theorem | `⌊3r/2⌋ ≤ M(r)`: the three-generator space `L_r` of the included MLNC record (`PaperVI.exists_dim3_space`). |
+| `PaperIV.le_Mmax_X` | theorem | `10 + ⌊3k/2⌋ ≤ M(6 + k)`: the space `X(2, 5) ⊕ L_k`. |
+| `PaperIV.Mmax_values_final` | theorem | **Theorem 1.2 (2), the table** for Paper III's `M(r)` (`Mmax`): `(M(0), …, M(10)) = (0, 1, 3, 4, 6, 7, 10, 11, 13, 14, 16)`. The upper bounds are `M(r) ≤ H*_12(r)`; the lower bounds come from `L_r` for `r ≤ 5` and from `X(2, 5) ⊕ L_{r−6}` for `6 ≤ r ≤ 10`. |
+
+## `PaperIV/AnyFieldSR.lean`: Theorem 1.2(2) over every field and for slice rank (version 2; `main.tex` lines 123–125)
+
+| Declaration | Kind | Docstring |
+|---|---|---|
+| `PaperIV.ncrk_le_H12s_anyField` | theorem | **`M(r) ≤ H*_12(r)` over every field `F`** (Theorem 1.2 (2)): `ncrk_F(L) ≤ H*_12(r)` with `r = crk(L_{F̄})`. |
+| `PaperIV.sliceRank_le_H12s` | theorem | **The slice-rank consequence of Theorem 1.2 (2)**: over every field `F`, `SR_F(T) ≤ H*_12(r)` with `r = max_{x ∈ F̄^a} rank M(x)`, the commutative rank of the slice pencil over `F̄`. |
