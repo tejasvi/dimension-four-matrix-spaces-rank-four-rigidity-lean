@@ -23,10 +23,10 @@
 20: PaperIII/Lemma41Two.lean PaperIII/Thm12Three.lean TensorRanksII/NcrkRank2.lean TensorRanksII/NcrkG.lean
 21: PaperIII/Blocks.lean TensorRanksII/NcrkRank2Prim.lean PaperIV/Table2.lean PaperIV/Thm13Uncond.lean
 22: PaperIII/Transpose.lean PaperIII/NormalForm.lean PaperIII/Lemma41Three.lean TensorRanksII/NcrkRank2Struct.lean
-23: PaperIII/LogGap.lean PaperIII/CompBlocks.lean TensorRanksII/NcrkGBound.lean
+23: PaperIII/LogGap.lean PaperIII/CompBlocks.lean TensorRanksII/NcrkGBound.lean PaperIV/ExtField.lean
 24: PaperIII/Prop33.lean PaperIII/Lemma42.lean PaperIV/Rig4Infra.lean PaperIV/H12.lean
-25: PaperIII/Prop35.lean PaperIII/SuperLogSpaces.lean PaperIV/Rig4Dual.lean
-26: PaperIII/Lemma34.lean PaperIV/Rig4Lin.lean
+25: PaperIII/Prop35.lean PaperIII/SuperLogSpaces.lean PaperIV/Rig4Dual.lean PaperIV/CdqRem.lean
+26: PaperIII/Lemma34.lean PaperIV/Rig4Lin.lean PaperIVCheck/AxThm13Ext.lean
 27: PaperIII/Prop35Eight.lean PaperIV/Rig4M9a.lean
 28: PaperIII/MFour.lean PaperIV/Rig4M9.lean
 29: PaperIII/Alt3Class.lean PaperIII/TowerBounds.lean PaperIV/M9.lean

@@ -1,21 +1,20 @@
-# Verification summary (release copy, version 2)
+# Verification summary (release copy, version 3)
 
 | Check | Result |
 |---|---|
-| Forbidden tokens (`sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`) in the 139 Lean files (comments excluded) | 0 |
-| Final build `build_final`: modules with exit code 0 | 139/139 |
-| Compiler output (errors or warnings) of the 137 library modules | none (non-empty outputs: `PaperIVCheck_AxNoNamedInput.out`, `PaperIVCheck_AxPaperIV.out`, the `#print axioms` output) |
-| `#print axioms` lines in the 2 check modules within `[propext, Classical.choice, Quot.sound]` (exactly these three: 218; a proper subset or none: 20) | 238/238 |
-| Lean files whose SHA-256 equals the hash recorded by the build (`build_final/SOURCES.sha256`) | 139/139 |
+| Forbidden tokens (`sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`) in the 142 Lean files (comments excluded) | 0 |
+| Final build `build_final`: modules with exit code 0 | 142/142 |
+| Compiler output (errors or warnings) of the 139 library modules | none (non-empty outputs: `PaperIVCheck_AxNoNamedInput.out`, `PaperIVCheck_AxPaperIV.out`, `PaperIVCheck_AxThm13Ext.out`, the `#print axioms` output) |
+| `#print axioms` lines in the 3 check modules within `[propext, Classical.choice, Quot.sound]` (exactly these three: 251; a proper subset or none: 20) | 271/271 |
+| Lean files whose SHA-256 equals the hash recorded by the build (`build_final/SOURCES.sha256`) | 142/142 |
 | Internal paths or host names anywhere in the release | 0 |
 
 ## Byte identity
 
-- (a) Unchanged from the version-1 tree: 89/89 Lean files byte-identical (no version-1 Lean file changed or missing); `lean/lakefile.toml` and `lean/BUILD_ORDER.txt` are replaced.
-- (b) Included from the Paper VII Lean record, version 2 (Zenodo `10.5281/zenodo.25511722`): 47 files, each byte-identical to the same path there: PaperIII 31, PaperVI 14, PaperVII 2.
-- Of these, added for the slice-rank and every-field forms: `PaperIII/AnyField.lean`, `PaperIII/SliceRank.lean` (each byte-identical to the same path in that record).
-- (c) New files: `PaperIV/AnyFieldSR.lean`, `PaperIV/NoNamedInput.lean`, `PaperIVCheck/AxNoNamedInput.lean`.
-- Check modules: the version-1 check module is unchanged (in (a)); the new check module is in (c), and both are counted above.
+- (a) Unchanged from the released version-2 tree (10.5281/zenodo.25539230): 139/139 files byte-identical (no version-2 file changed or missing).
+- (b) No new included files; the files included from the Paper VII Lean record v2 (10.5281/zenodo.25511722) are those of version 2, unchanged.
+- (c) New files: `PaperIV/CdqRem.lean`, `PaperIV/ExtField.lean`, `PaperIVCheck/AxThm13Ext.lean`.
+- Check modules: the check modules of versions 1 and 2 are unchanged (in (a)); the new check module is in (c).
 
 The files included from the Paper VII Lean record, version 2 (Zenodo `10.5281/zenodo.25511722`), with the path of
 the identical file there:
@@ -70,7 +69,7 @@ the identical file there:
 | `lean/PaperVII/PaperIIIBase.lean` | `9b777fc4f9358a98cf982936bceb840409ea16742f92ac5921bb9bb281e459e1` |
 | `lean/PaperVII/Statements.lean` | `6089b305022fe3ebefb2081eb3d5a1f4d84c5a65a46d239165d3b15acc71ec19` |
 
-## Lean sources (29157 lines)
+## Lean sources (29720 lines)
 
 | File | Lines | SHA-256 |
 |---|---:|---|
@@ -160,6 +159,8 @@ the identical file there:
 | `lean/PaperIII/Transpose.lean` | 154 | `d28df496d903687c6c4a7b6124ad7a7d751ff93ac6c372a2292885f2dd25b446` |
 | `lean/PaperIV/AnyFieldSR.lean` | 47 | `38d41ee587740aea5238cc2c57bdf3d5eb02cea76a739dae3efa9b5f4aafbbf2` |
 | `lean/PaperIV/Cdq.lean` | 217 | `e9434abf7b15cb0ee9d132faa278f3e9d90db10493cbf86f64652f539d9e6ec4` |
+| `lean/PaperIV/CdqRem.lean` | 243 | `2012650f891e43e35deb1ad7cc88efb7095bc7f985c8fc200a8d1e2152f66c89` |
+| `lean/PaperIV/ExtField.lean` | 277 | `2d5e29a1e96ada4de9dcab0e0493ddfeb0b55f5b8039f24267dcdae1eab71cc4` |
 | `lean/PaperIV/H12.lean` | 290 | `20e972df7f2a8eb9003692529170c6f752e34ef6d8b6b98b9beb3d9a67ab53dc` |
 | `lean/PaperIV/M9.lean` | 107 | `c94de6052c46df4b3ada6eecb435690a2490ee34fbe56c54e7252207543e2318` |
 | `lean/PaperIV/MultilinDefs.lean` | 313 | `06249c4aa231da33a1b016a77826409fecc43136709ad4cc56bbcfdc2f3872db` |
@@ -187,6 +188,7 @@ the identical file there:
 | `lean/PaperIV/Thm13Uncond.lean` | 66 | `aa457a1bdef295d7cd68bfbec504f13145f89eb097de31c8f831dbf7ecc4827b` |
 | `lean/PaperIVCheck/AxNoNamedInput.lean` | 39 | `a417dbe52c0730053c3bace0fda3ef684f63ba4e410d7a537b7e350889479e7a` |
 | `lean/PaperIVCheck/AxPaperIV.lean` | 224 | `72b2472e020342fd05fc9d5230d8beeaf0b8484c64b907a4e7701a821d8e4efd` |
+| `lean/PaperIVCheck/AxThm13Ext.lean` | 43 | `f52f85b1351cd15dafe1b6117a7ea763b848954d94d69bf370111f8934bfbf12` |
 | `lean/PaperVI/CompIneq.lean` | 364 | `213e39c0a5e59e1b46d52f9b31292bb4254e701736a5fa2c40013ba4be87f719` |
 | `lean/PaperVI/Core9.lean` | 214 | `9e58c18ef73dd31816ae4b0ba04e051930fa1719200e96f95c50835fc2a1a8c7` |
 | `lean/PaperVI/Exact1213.lean` | 87 | `cf83ee5f2c5186fbf9d7db5b697214b5b70ac705d548fe057591c92604c0551e` |

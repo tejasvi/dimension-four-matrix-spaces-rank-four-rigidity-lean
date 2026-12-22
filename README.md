@@ -1,7 +1,8 @@
-# PaperIV — Lean 4 companion record (version 2)
+# PaperIV — Lean 4 companion record (version 3)
 
-Lean 4 / Mathlib formalization of Theorem 1.3 (except the `O_d(q^{-2})` form of the remainder of `C_d(q)`),
-Theorem 1.2(1) and Theorem 1.2(2), including its slice-rank consequence, of the paper, with no named input:
+Lean 4 / Mathlib formalization of Theorem 1.3 (including the `O_d(q^{-2})` remainder of `C_d(q)` and, through
+field extensions, the partition-rank bounds over `F_2` and `F_3` of line 160 and Table 2), Theorem 1.2(1) and
+Theorem 1.2(2), including its slice-rank consequence, of the paper, with no named input:
 
 > Tejasvi Singh Tomar, *Improving the 5/3 Bound for 4-Dimensional Matrix Spaces, Rank-4 Rigidity, and
 > Sharper Finite-Field Multilinear Partition-Rank Bounds* (2026). Zenodo `10.5281/zenodo.25468760`.
@@ -11,6 +12,43 @@ companion paper on multilinear non-commutative rank (Zenodo `10.5281/zenodo.2545
 Moshkovitz–Zhu, arXiv:2603.11038.
 
 License: Apache-2.0 (see `LICENSE`).
+
+## What is new in version 3
+
+Version 2 of this record is Zenodo `10.5281/zenodo.25539230` (concept `10.5281/zenodo.25480024`). Version 3 adds, with
+no named input, two modules, `lean/PaperIV/ExtField.lean` and `lean/PaperIV/CdqRem.lean`, with the check module
+`lean/PaperIVCheck/AxThm13Ext.lean`. All 139 Lean files of version 2 are unchanged (`lean/lakefile.toml` and
+`lean/BUILD_ORDER.txt` are replaced). With these, every part of Theorem 1.3 is formalized.
+
+- **The extension-field argument** of [MZ26, Lemma 5.7] (line 160), in `ExtField.lean`:
+  - `PR_le_finrank_mul_PR`: for every finite field extension `E/F` (any fields) and every `𝓜_d`-matrix `M` over `F`,
+    `PR_F(M) ≤ [E : F] · PR_E(M_E)`, where `M_E` is `M` with its coefficients mapped into `E`. The proof is by
+    restriction of scalars: each left factor of a decomposition over `E` is written in an `F`-basis of `E`, and an
+    `F`-linear map `l : E → F` with `l(1) = 1` is applied to the coefficients, so each term over `E` gives `[E : F]`
+    terms over `F`.
+  - `CR_baseChange`: `CR(M_E) = CR(M)`.
+- **Theorem 1.3(2) through an extension:** `PR_le_ext_Cdq` and `PR_le_ext`: over finite fields `F ⊆ E` with
+  `q = |F|`, `e = [E : F]`, `d ≥ 1` and `D_d(q^e) > 0`, `PR_F(M) ≤ e · C_d(q^e) · CR(M)`. `PR_le_prime_ext`: over
+  `F_p` (`ZMod p`), the same for every `e ≥ 1` with `D_d(p^e) > 0` (the extension is `GaloisField p e`).
+- **The bounds of line 160 and Table 2 as inequalities**, for every `𝓜_d`-matrix `M` (index types in `Type`):
+  - `PR_le_F2_d2`: `PR_{F_2}(M) ≤ (84/5) CR(M)` for `d = 2`, via `F_8`;
+  - `PR_le_F3_d2`: `PR_{F_3}(M) ≤ (32/3) CR(M)` for `d = 2`, via `F_9`;
+  - `PR_le_F2_d3`: `PR_{F_2}(M) ≤ (63504/1133) CR(M)` (`≈ 56.049`) for `d = 3`, via `F_64`;
+  - `PR_le_F2_d4`: `PR_{F_2}(M) ≤ (2122416000/14756081) CR(M)` (`≈ 143.833`) for `d = 4`, via `F_256`.
+
+  Here `F_2 = ZMod 2` and `F_3 = ZMod 3`. Version 2 verified only these constants and their minimality over `e`
+  (`PaperIV.Table2`).
+- **The remainder of line 156**, in `CdqRem.lean`:
+  - `Cdq_rem`: for every `d ≥ 1` there are `K` and `q₀` such that
+    `|C_d(q) − (2^d + d 2^{d−1}(2^d − 2)/q)| ≤ K/q²` for all `q ≥ q₀`, i.e.
+    `C_d(q) = 2^d + d 2^{d−1}(2^d − 2)/q + O_d(q^{−2})`.
+  - `CMZ_rem`: the same for the constant of [MZ26, Lemma 5.6], with leading coefficient `d 2^d (2^d − 2)` (line 524).
+  - `Cdq_isBigO`, `CMZ_isBigO`: the same statements in `Asymptotics.IsBigO` form as `q → ∞`.
+
+  Version 2 proved only the limits of `q(C_d(q) − 2^d)` and `q(C^{MZ}_d(q) − 2^d)`.
+- The module docstrings of `Cdq.lean` (the remainder "recorded only as `o(q^{-1})`") and `Table2.lean` ("Not
+  formalized: the partition-rank inequalities …") describe versions 1–2; `CdqRem.lean` and `ExtField.lean`
+  supersede them.
 
 ## What is new in version 2
 
@@ -68,6 +106,10 @@ input:
   - `PR_le_Cdq_uncond`: `PR(M) ≤ C_d(q) CR(M)` whenever `D_d(q) > 0`.
   - `PR_le_d2_uncond`: `PR ≤ 4(q−1)/(q−3) CR = (4 + 8/(q−3)) CR` for `d = 2`, `q ≥ 4`.
   - The constants, the halved leading `1/q` coefficient, and all of Table 2.
+  - New in version 3: the `O_d(q^{-2})` remainders `Cdq_rem` and `CMZ_rem`; the extension-field bound
+    `PR_le_finrank_mul_PR`, `PR_le_ext` and `PR_le_prime_ext`; and the inequalities of line 160 and Table 2:
+    `PR ≤ (84/5) CR` over `F_2` and `PR ≤ (32/3) CR` over `F_3` (`d = 2`), and the `d = 3, 4` rows over `F_2`
+    (`PR_le_F2_d2`, `PR_le_F3_d2`, `PR_le_F2_d3`, `PR_le_F2_d4`).
 
 Over every infinite field, with no named input:
 * **Theorem 1.2(1)**: `rank4_rigidity`. `crk Q = 4` and `ncrk Q = 6` imply `d_Q = d_Q^row = 6`.
@@ -88,11 +130,11 @@ Over every field `F` (index types in `Type`), with no named input (new in versio
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean/lean-toolchain`) |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
-| Modules | 139. Library: 27 `lean/PaperIV/*.lean` (namespace `PaperIV`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new); 10 `lean/TensorRanksII/Ncrk*.lean` (namespace `TensorRanksII`, byte-identical to the corresponding modules of the published TensorRanksII Lean record version 2); 16 `lean/Bridge/*.lean` and 37 `lean/MLNC/*.lean` (vendored, see "Attribution"); 31 `lean/PaperIII`, 14 `lean/PaperVI` and 2 `lean/PaperVII` modules (included from the Paper VII Lean record, version 2, see "Attribution"). Check: 2 modules, `lean/PaperIVCheck/AxPaperIV.lean` (unchanged) and `lean/PaperIVCheck/AxNoNamedInput.lean` (new). |
-| Build | clean from-scratch build into an empty olean directory: 139/139 modules compiled, 0 errors, 0 warnings (`build_final/`) |
-| Axioms | all 238 `#print axioms` lines (210 in `AxPaperIV`, 28 in `AxNoNamedInput`) depend only on `[propext, Classical.choice, Quot.sound]` or a subset (see `VERIFICATION.md`). They cover every `PaperIV` declaration, the three bridge theorems, the forms of Theorem 1.3 with no named input, and the theorems of the included modules that the new modules use. |
+| Modules | 142. Library: 29 `lean/PaperIV/*.lean` (namespace `PaperIV`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new in version 2, `ExtField.lean` and `CdqRem.lean` in version 3); 10 `lean/TensorRanksII/Ncrk*.lean` (namespace `TensorRanksII`, byte-identical to the corresponding modules of the published TensorRanksII Lean record version 2); 16 `lean/Bridge/*.lean` and 37 `lean/MLNC/*.lean` (vendored, see "Attribution"); 31 `lean/PaperIII`, 14 `lean/PaperVI` and 2 `lean/PaperVII` modules (included from the Paper VII Lean record, version 2, see "Attribution"). Check: 3 modules, `lean/PaperIVCheck/AxPaperIV.lean` (version 1), `lean/PaperIVCheck/AxNoNamedInput.lean` (version 2) and `lean/PaperIVCheck/AxThm13Ext.lean` (version 3). |
+| Build | clean from-scratch build into an empty olean directory: 142/142 modules compiled, 0 errors, 0 warnings (`build_final/`) |
+| Axioms | all 271 `#print axioms` lines (210 in `AxPaperIV`, 28 in `AxNoNamedInput`, 33 in `AxThm13Ext`) depend only on `[propext, Classical.choice, Quot.sound]` or a subset (see `VERIFICATION.md`). They cover every `PaperIV` declaration, the three bridge theorems, the forms of Theorem 1.3 with no named input, and the theorems of the included modules that the new modules use. |
 | Forbidden constructs | no `sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque` |
-| Review | independent statement-faithfulness audits of the `PaperIV` modules (three passes, with responses), independent proof audits of the three bridges, and a final audit of the version-1 release copy (with response); for version 2, an independent audit of the new module and the documentation changes, by an auditor that did not write the code, with response (`audits/AUDIT_V2_P4P6.md`, `audits/AUDIT_V2_P4P6_RESPONSE.md`; the report covers version 2 of this record and of the PaperVI Lean record), and a delta audit of the slice-rank and every-field forms (`audits/AUDIT_V2_P4P6_DELTA.md`, with response `audits/AUDIT_V2_P4P6_DELTA_RESPONSE.md`); all in `audits/` |
+| Review | independent statement-faithfulness audits of the `PaperIV` modules (three passes, with responses), independent proof audits of the three bridges, and a final audit of the version-1 release copy (with response); for version 2, an independent audit of the new module and the documentation changes, by an auditor that did not write the code, with response (`audits/AUDIT_V2_P4P6.md`, `audits/AUDIT_V2_P4P6_RESPONSE.md`; the report covers version 2 of this record and of the PaperVI Lean record), and a delta audit of the slice-rank and every-field forms (`audits/AUDIT_V2_P4P6_DELTA.md`, with response `audits/AUDIT_V2_P4P6_DELTA_RESPONSE.md`); for version 3, an independent audit of the two new modules and the documentation changes, with response (`audits/AUDIT_P4V3.md`, `audits/AUDIT_P4V3_RESPONSE.md`); all in `audits/` |
 
 ## Attribution
 
@@ -165,16 +207,27 @@ that use it. Every named input of this record is proved (see "Named inputs"); no
     ([MZ26, Definition 4.3, Propositions 4.4–4.5]), for all universes.
   - `PR_le_Cdq_uncond` and `PR_le_d2_uncond` have no named input, for `F a b : Type`.
   - The averaging argument itself is proved in `Thm13Part2.lean`.
-- **Constants** (`Cdq.lean`):
+- **Constants** (`Cdq.lean`, `CdqRem.lean`):
   - `C_1(q) = 2`, `D_2(q) = (q−1)(q−3)`, `C_2(q) = 4(q−1)/(q−3)`.
   - The leading `1/q` coefficients: `q(C_d(q) − 2^d) → d 2^{d−1}(2^d − 2)` and
     `q(C^{MZ}_d(q) − 2^d) → d 2^d(2^d − 2)` (`tendsto_Cdq`, `tendsto_CMZ`). `leading_coeff_half`: the first
     is half the second.
+  - The remainders (line 156; new in version 3): `Cdq_rem`, `|C_d(q) − (2^d + d 2^{d−1}(2^d − 2)/q)| ≤ K/q²` for
+    `q ≥ q₀`, with `K` and `q₀` depending only on `d` (`d ≥ 1`); `CMZ_rem`, the same for `C^{MZ}_d(q)` with leading
+    coefficient `d 2^d (2^d − 2)`; `Cdq_isBigO`, `CMZ_isBigO` in `IsBigO` form. The proof writes
+    `C_d(q) = 2^d / G(u)` with `u = 1/(q−1)` and a polynomial `G` with `G(0) = 1` (`rem_poly`).
 - **Table 2** (`Cdq.lean`, `Table2.lean`):
   - All entries.
   - For each extension row and both columns, the value is the exact minimum of `e · C(q^e)` over admissible
     `e ≥ 1`, attained at the printed `e` (`IsLeast`).
   - MZ's `d = 2` threshold `q ≥ 6` (`DMZ_two_pos_iff`) and the printed roundings (`table2_decimals`).
+- **Extension fields** (line 160 and Table 2; `ExtField.lean`, new in version 3):
+  - `PR_le_finrank_mul_PR`: `PR_F(M) ≤ [E : F] · PR_E(M_E)` for every finite extension `E/F` ([MZ26, Lemma 5.7]),
+    and `CR_baseChange`: `CR(M_E) = CR(M)`.
+  - `PR_le_ext_Cdq`, `PR_le_ext`: `PR_F(M) ≤ e · C_d(q^e) · CR(M)` over finite fields `F ⊆ E` with `d ≥ 1` and
+    `D_d(q^e) > 0`; `PR_le_prime_ext` over `F_p` with `E = GaloisField p e`.
+  - The extension rows of Table 2 as inequalities: `PR_le_F2_d2` (`84/5`, `F_2`), `PR_le_F3_d2` (`32/3`, `F_3`),
+    `PR_le_F2_d3` (`63504/1133`, `F_2`, `d = 3`), `PR_le_F2_d4` (`2122416000/14756081`, `F_2`, `d = 4`).
 
 ### Theorem 1.2(1) (rank-4 rigidity), line 116
 - `rank4_rigidity`, with no named input.
@@ -218,9 +271,6 @@ that use it. Every named input of this record is proved (see "Named inputs"); no
 - **Theorem 1.1.** It is not formalized in this record. It is formalized, with no named input, in the KDV Lean
   record, version 7 (Zenodo `10.5281/zenodo.25509970`), as `KDV.p4_thm11_1` and `KDV.p4_thm11_2`, derived there
   from the stronger results of Paper V.
-- **The remainder of `C_d(q)`** (line 156): its `O_d(q^{-2})` form is not proved. Only the limit of
-  `q(C_d(q) − 2^d)`, i.e. an `o(1/q)` remainder, is proved.
-- **The partition-rank inequalities over `F_2` and `F_3`** (line 160): only their constants are verified.
 - **`Mmax`:** the equality of `Mmax` with the paper's `M(r)`; the bounds over every field are stated directly
   (`ncrk_le_H12s_anyField`, `sliceRank_le_H12s`). The equality `ncrk_F(L) = ncrk(L_{F̄})` of [Tom26c, Lemma 2.1] is
   in the included Paper III modules (`PaperIII.ncrk_bc_eq`); its identity `PR_F = ncrk_F` is not formalized here.

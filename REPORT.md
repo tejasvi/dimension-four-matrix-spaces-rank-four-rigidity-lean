@@ -1,10 +1,12 @@
-# PaperIV Lean record (version 2): declaration map
+# PaperIV Lean record (version 3): declaration map
 
 For each module of `lean/PaperIV/` (in a dependency order): its topic and every declaration, with its
 docstring. "line N" refers to the paper's `main.tex`. See `README.md` for the
 summary by theorem and for the named inputs. Docstrings of version-1 modules describe version 1; where they call an
-item not formalized or a named hypothesis that remains unproved, `PaperIV/NoNamedInput.lean` and `PaperIV/AnyFieldSR.lean` (the last
-two sections) supersede them.
+item not formalized or a named hypothesis that remains unproved, `PaperIV/NoNamedInput.lean` and `PaperIV/AnyFieldSR.lean` (version 2)
+supersede them. The last two sections, `PaperIV/ExtField.lean` and `PaperIV/CdqRem.lean`, are new in version 3; they
+supersede the module docstrings of `Cdq.lean` (the remainder "recorded only as `o(q^{-1})`") and `Table2.lean`
+("Not formalized: the partition-rank inequalities …"), which describe versions 1–2.
 
 ## `PaperIV/MultilinDefs.lean`: Matrices of multilinear forms (`main.tex` lines 68–72)
 
@@ -361,3 +363,46 @@ The modules included from the Paper VII Lean record (`lean/PaperIII`, `lean/Pape
 |---|---|---|
 | `PaperIV.ncrk_le_H12s_anyField` | theorem | **`M(r) ≤ H*_12(r)` over every field `F`** (Theorem 1.2 (2)): `ncrk_F(L) ≤ H*_12(r)` with `r = crk(L_{F̄})`. |
 | `PaperIV.sliceRank_le_H12s` | theorem | **The slice-rank consequence of Theorem 1.2 (2)**: over every field `F`, `SR_F(T) ≤ H*_12(r)` with `r = max_{x ∈ F̄^a} rank M(x)`, the commutative rank of the slice pencil over `F̄`. |
+
+## `PaperIV/ExtField.lean`: The extension-field bound and the small-field constants of Theorem 1.3(2) (`main.tex` lines 158–160, Table 2)
+
+| Declaration | Kind | Docstring |
+|---|---|---|
+| `PaperIV.coefMap` | def | Coefficientwise application of an `F`-linear map `l : E → F` to a polynomial over `E`. |
+| `PaperIV.coeff_coefMap` | lemma |  |
+| `PaperIV.coefMap_sum` | lemma |  |
+| `PaperIV.coefMap_map_mul` | lemma | Polynomials over `F` factor out of `coefMap l`, as `l` is `F`-linear. |
+| `PaperIV.coefMap_map` | lemma | If `l(1) = 1`, then `coefMap l` undoes the coefficient map `F → E`. |
+| `PaperIV.coefMap_isWeightedHomogeneous` | lemma |  |
+| `PaperIV.map_isWeightedHomogeneous` | lemma |  |
+| `PaperIV.eq_sum_basis` | lemma | A polynomial over `E` in an `F`-basis `ω` of `E`: `g = ∑_i ω_i · (coefficientwise i-th coordinate of g)`. |
+| `PaperIV.exists_linearMap_one` | lemma | An `F`-linear map `l : E → F` with `l(1) = 1`. |
+| `PaperIV.IsMdMatrix.baseChange` | lemma | Mapping the coefficients into `E` keeps an `𝓜_d`-matrix an `𝓜_d`-matrix. |
+| `PaperIV.PR_le_finrank_mul_PR` | theorem | **The extension-field bound** ([MZ26, Lemma 5.7]; `main.tex` lines 158–160): for a finite extension `E/F` and an `𝓜_d`-matrix `M` over `F`, `PR_F(M) ≤ [E : F] · PR_E(M_E)`. |
+| `PaperIV.CR_baseChange` | theorem | **Commutative rank is unchanged by field extension**: `CR(M_E) = CR(M)`. |
+| `PaperIV.PR_le_ext_Cdq` | theorem | **Theorem 1.3(2) through an extension** (`main.tex` lines 158–160): for finite fields `F ⊆ E` with `D_d(\|E\|) > 0`, every `𝓜_d`-matrix over `F` satisfies `PR_F(M) ≤ [E : F] · C_d(\|E\|) · CR(M)`. |
+| `PaperIV.PR_le_ext` | theorem | **Theorem 1.3(2) through an extension, with `\|E\| = q^e`**: for finite fields `F ⊆ E`, `q = \|F\|`, `e = [E : F]` and `D_d(q^e) > 0`, `PR_F(M) ≤ e · C_d(q^e) · CR(M)`. |
+| `PaperIV.PR_le_prime_ext` | theorem | **Theorem 1.3(2) over `F_p` through `F_{p^e}`**: for a prime `p`, `e ≥ 1` and `D_d(p^e) > 0`, every `𝓜_d`-matrix over `F_p` satisfies `PR(M) ≤ e · C_d(p^e) · CR(M)`. |
+| `PaperIV.PR_le_F2_d2` | theorem | **`main.tex` line 160, `F_2`** (`d = 2`, via `F_8`): `PR_{F_2}(M) ≤ (84/5) · CR(M)`. |
+| `PaperIV.PR_le_F3_d2` | theorem | **`main.tex` line 160, `F_3`** (`d = 2`, via `F_9`): `PR_{F_3}(M) ≤ (32/3) · CR(M)`. |
+| `PaperIV.PR_le_F2_d3` | theorem | **Table 2, `d = 3`, `q = 2`** (via `F_64`): `PR_{F_2}(M) ≤ (63504/1133) · CR(M)`, `63504/1133 ≈ 56.049`. |
+| `PaperIV.PR_le_F2_d4` | theorem | **Table 2, `d = 4`, `q = 2`** (via `F_256`): `PR_{F_2}(M) ≤ (2122416000/14756081) · CR(M)`, `2122416000/14756081 ≈ 143.833`. |
+
+## `PaperIV/CdqRem.lean`: The `O_d(q^{-2})` remainder of `C_d(q)` and of [MZ26, Lemma 5.6]'s constant (`main.tex` lines 156, 520–525)
+
+| Declaration | Kind | Docstring |
+|---|---|---|
+| `PaperIV.eval_eq_divX_divX` | lemma | `G(u) = 1 − a u + u² Q(u)` with `Q = divX (divX G)`, when `G(0) = 1` and `G'(0) = −a`. |
+| `PaperIV.rem_poly` | lemma | **The `O(q^{-2})` remainder for `c / G(1/(q−1))`.** |
+| `PaperIV.GCd` | def | `G(u) = 2^d + (u+1)^d − (u+2)^d`, so that `C_d(q) = 2^d / G(1/(q−1))`. |
+| `PaperIV.GCd_eval` | lemma |  |
+| `PaperIV.GCd_coeff_zero` | lemma |  |
+| `PaperIV.GCd_coeff_one` | lemma |  |
+| `PaperIV.Cdq_rem` | theorem | **`C_d(q) = 2^d + d 2^{d−1}(2^d − 2)/q + O_d(q^{-2})`** (`main.tex` line 156): for every `d ≥ 1` there are `K` and `q₀` such that `\|C_d(q) − (2^d + d 2^{d−1}(2^d − 2)/q)\| ≤ K / q²` for all `q ≥ q₀`. |
+| `PaperIV.GMZ` | def | `G(u) = (2^d − 1) − (2^d − 2)(u+1)^d`, so that `C^{MZ}_d(q) = 2^d / G(1/(q−1))`. |
+| `PaperIV.GMZ_eval` | lemma |  |
+| `PaperIV.GMZ_coeff_zero` | lemma |  |
+| `PaperIV.GMZ_coeff_one` | lemma |  |
+| `PaperIV.CMZ_rem` | theorem | **`C^{MZ}_d(q) = 2^d + d 2^d (2^d − 2)/q + O_d(q^{-2})`** (`main.tex` line 524), for the constant of [MZ26, Lemma 5.6]: for every `d` there are `K` and `q₀` such that `\|C^{MZ}_d(q) − (2^d + d 2^d (2^d − 2)/q)\| ≤ K / q²` for all `q ≥ q₀`. |
+| `PaperIV.Cdq_isBigO` | theorem | `Cdq_rem` in `IsBigO` form: `C_d(q) − (2^d + d 2^{d−1}(2^d − 2)/q) = O(q^{-2})` as `q → ∞`. |
+| `PaperIV.CMZ_isBigO` | theorem | `CMZ_rem` in `IsBigO` form: `C^{MZ}_d(q) − (2^d + d 2^d (2^d − 2)/q) = O(q^{-2})` as `q → ∞`. |
