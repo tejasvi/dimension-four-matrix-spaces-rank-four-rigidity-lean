@@ -1,8 +1,9 @@
-# PaperIV — Lean 4 companion record (version 3)
+# PaperIV — Lean 4 companion record (version 4)
 
 Lean 4 / Mathlib formalization of Theorem 1.3 (including the `O_d(q^{-2})` remainder of `C_d(q)` and, through
 field extensions, the partition-rank bounds over `F_2` and `F_3` of line 160 and Table 2), Theorem 1.2(1) and
-Theorem 1.2(2), including its slice-rank consequence, of the paper, with no named input:
+Theorem 1.2(2), including its slice-rank consequence and its table of `M(0), …, M(10)` over every field, of the paper,
+with no named input:
 
 > Tejasvi Singh Tomar, *Improving the 5/3 Bound for 4-Dimensional Matrix Spaces, Rank-4 Rigidity, and
 > Sharper Finite-Field Multilinear Partition-Rank Bounds* (2026). Zenodo `10.5281/zenodo.25468760`.
@@ -12,6 +13,23 @@ companion paper on multilinear non-commutative rank (Zenodo `10.5281/zenodo.2545
 Moshkovitz–Zhu, arXiv:2603.11038.
 
 License: Apache-2.0 (see `LICENSE`).
+
+## What is new in version 4
+
+Version 3 of this record is Zenodo `10.5281/zenodo.25544201` (concept `10.5281/zenodo.25480024`). Version 4 adds, with
+no named input, one module, `lean/PaperIV/EveryField.lean`, with the check module `lean/PaperIVCheck/AxEveryField.lean`.
+All 142 Lean files of version 3 are unchanged (`lean/lakefile.toml` and `lean/BUILD_ORDER.txt` are replaced).
+
+- **The table of Theorem 1.2(2) over every field** (`MF_values`, lines 113–125). Theorem 1.2 defines `M(r)` as a maximum
+  over all fields and formats and states the values "over every field `F`". For a field `F : Type`, `MF F r` is `M(r)`
+  over `F`: the largest `ncrk_F(L)` over matrix spaces `L ⊆ Mat_{m×n}(F)` (index types in `Type`) whose commutative rank
+  over `F̄` is `r` (`crk (PaperIII.bc (AlgebraicClosure F) L)`). For every field `F`, finite or infinite,
+  `MF F 0, …, MF F 10` are 0, 1, 3, 4, 6, 7, 10, 11, 13, 14, 16.
+  - The upper bounds are the bounds over every field, `ncrk_F(L) ≤ H*_12(crk(L_{F̄}))` (`ncrk_le_H12s_anyField`).
+  - The lower bounds are spaces defined over `F` itself: the three-generator spaces `L_r` of the MLNC record (built over
+    every field; `crk = r` over `F̄`, `ncrk = ⌊3r/2⌋`, `wit_dim3`) and `X(2, 5)` (`crk = 6` over `F̄`, `crk_bc_Xsp`;
+    `ncrk = 10`), combined as `L_r` (`r ≤ 5`) and `X(2, 5) ⊕ L_{r−6}` (`6 ≤ r ≤ 10`), with `PaperVI.dsum`. Their commutative rank over `F̄` comes from the base change of a span and of a direct sum
+    (`bc_span`, `bc_dsum`) and `MLNCBridge.crk_span_eq`.
 
 ## What is new in version 3
 
@@ -130,11 +148,11 @@ Over every field `F` (index types in `Type`), with no named input (new in versio
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean/lean-toolchain`) |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
-| Modules | 142. Library: 29 `lean/PaperIV/*.lean` (namespace `PaperIV`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new in version 2, `ExtField.lean` and `CdqRem.lean` in version 3); 10 `lean/TensorRanksII/Ncrk*.lean` (namespace `TensorRanksII`, byte-identical to the corresponding modules of the published TensorRanksII Lean record version 2); 16 `lean/Bridge/*.lean` and 37 `lean/MLNC/*.lean` (vendored, see "Attribution"); 31 `lean/PaperIII`, 14 `lean/PaperVI` and 2 `lean/PaperVII` modules (included from the Paper VII Lean record, version 2, see "Attribution"). Check: 3 modules, `lean/PaperIVCheck/AxPaperIV.lean` (version 1), `lean/PaperIVCheck/AxNoNamedInput.lean` (version 2) and `lean/PaperIVCheck/AxThm13Ext.lean` (version 3). |
-| Build | clean from-scratch build into an empty olean directory: 142/142 modules compiled, 0 errors, 0 warnings (`build_final/`) |
-| Axioms | all 271 `#print axioms` lines (210 in `AxPaperIV`, 28 in `AxNoNamedInput`, 33 in `AxThm13Ext`) depend only on `[propext, Classical.choice, Quot.sound]` or a subset (see `VERIFICATION.md`). They cover every `PaperIV` declaration, the three bridge theorems, the forms of Theorem 1.3 with no named input, and the theorems of the included modules that the new modules use. |
+| Modules | 144. Library: 30 `lean/PaperIV/*.lean` (namespace `PaperIV`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new in version 2, `ExtField.lean` and `CdqRem.lean` in version 3, `EveryField.lean` in version 4); 10 `lean/TensorRanksII/Ncrk*.lean` (namespace `TensorRanksII`, byte-identical to the corresponding modules of the published TensorRanksII Lean record version 2); 16 `lean/Bridge/*.lean` and 37 `lean/MLNC/*.lean` (vendored, see "Attribution"); 31 `lean/PaperIII`, 14 `lean/PaperVI` and 2 `lean/PaperVII` modules (included from the Paper VII Lean record, version 2, see "Attribution"). Check: 4 modules, `lean/PaperIVCheck/AxPaperIV.lean` (version 1), `lean/PaperIVCheck/AxNoNamedInput.lean` (version 2), `lean/PaperIVCheck/AxThm13Ext.lean` (version 3) and `lean/PaperIVCheck/AxEveryField.lean` (version 4). |
+| Build | clean from-scratch build into an empty olean directory: 144/144 modules compiled, 0 errors, 0 warnings (`build_final/`) |
+| Axioms | all 280 `#print axioms` lines (210 in `AxPaperIV`, 28 in `AxNoNamedInput`, 33 in `AxThm13Ext`, 9 in `AxEveryField`) depend only on `[propext, Classical.choice, Quot.sound]` or a subset (see `VERIFICATION.md`). They cover every `PaperIV` declaration, the three bridge theorems, the forms of Theorem 1.3 with no named input, and the theorems of the included modules that the new modules use. |
 | Forbidden constructs | no `sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque` |
-| Review | independent statement-faithfulness audits of the `PaperIV` modules (three passes, with responses), independent proof audits of the three bridges, and a final audit of the version-1 release copy (with response); for version 2, an independent audit of the new module and the documentation changes, by an auditor that did not write the code, with response (`audits/AUDIT_V2_P4P6.md`, `audits/AUDIT_V2_P4P6_RESPONSE.md`; the report covers version 2 of this record and of the PaperVI Lean record), and a delta audit of the slice-rank and every-field forms (`audits/AUDIT_V2_P4P6_DELTA.md`, with response `audits/AUDIT_V2_P4P6_DELTA_RESPONSE.md`); for version 3, an independent audit of the two new modules and the documentation changes, with response (`audits/AUDIT_P4V3.md`, `audits/AUDIT_P4V3_RESPONSE.md`); all in `audits/` |
+| Review | independent statement-faithfulness audits of the `PaperIV` modules (three passes, with responses), independent proof audits of the three bridges, and a final audit of the version-1 release copy (with response); for version 2, an independent audit of the new module and the documentation changes, by an auditor that did not write the code, with response (`audits/AUDIT_V2_P4P6.md`, `audits/AUDIT_V2_P4P6_RESPONSE.md`; the report covers version 2 of this record and of the PaperVI Lean record), and a delta audit of the slice-rank and every-field forms (`audits/AUDIT_V2_P4P6_DELTA.md`, with response `audits/AUDIT_V2_P4P6_DELTA_RESPONSE.md`); for version 3, an independent audit of the two new modules and the documentation changes, with response (`audits/AUDIT_P4V3.md`, `audits/AUDIT_P4V3_RESPONSE.md`); for version 4, an independent audit of the new module, together with the corresponding module of the PaperVI Lean record (`audits/AUDIT_P6V5_P4V4.md`, `audits/AUDIT_P6V5_P4V4_RESPONSE.md`); all in `audits/` |
 
 ## Attribution
 
@@ -166,7 +184,7 @@ byte-identically from the Paper VII Lean record, version 2 (Zenodo `10.5281/zeno
 The recorded build compiled each file directly with `lean` (single-threaded, options
 `-DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false`) against a prebuilt Mathlib at the
 commit above, into an empty olean directory. Every module was compiled once all its imports were compiled, at
-most four at a time; `lean/BUILD_ORDER.txt` lists a dependency order in 55 waves of at most four files, each wave
+most four at a time; `lean/BUILD_ORDER.txt` lists a dependency order in 56 waves of at most four files, each wave
 depending only on earlier ones.
 
 `lean/lakefile.toml` is provided for convenience (`lake exe cache get && lake build`), but the recorded
@@ -271,8 +289,10 @@ that use it. Every named input of this record is proved (see "Named inputs"); no
 - **Theorem 1.1.** It is not formalized in this record. It is formalized, with no named input, in the KDV Lean
   record, version 7 (Zenodo `10.5281/zenodo.25509970`), as `KDV.p4_thm11_1` and `KDV.p4_thm11_2`, derived there
   from the stronger results of Paper V.
-- **`Mmax`:** the equality of `Mmax` with the paper's `M(r)`; the bounds over every field are stated directly
-  (`ncrk_le_H12s_anyField`, `sliceRank_le_H12s`). The equality `ncrk_F(L) = ncrk(L_{F̄})` of [Tom26c, Lemma 2.1] is
+- **`M(r)` over all fields:** Theorem 1.2 defines `M(r)` as a maximum over all fields and formats. The Lean states the
+  values for `Mmax` (algebraically closed fields `K : Type`) and, from version 4, for `M(r)` over each field `F : Type`
+  (`MF_values`); fields and index types in other universes are not covered. The bounds over every field are stated
+  directly (`ncrk_le_H12s_anyField`, `sliceRank_le_H12s`). The equality `ncrk_F(L) = ncrk(L_{F̄})` of [Tom26c, Lemma 2.1] is
   in the included Paper III modules (`PaperIII.ncrk_bc_eq`); its identity `PR_F = ncrk_F` is not formalized here.
 
 ## Acknowledgement

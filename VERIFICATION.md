@@ -1,20 +1,20 @@
-# Verification summary (release copy, version 3)
+# Verification summary (release copy, version 4)
 
 | Check | Result |
 |---|---|
-| Forbidden tokens (`sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`) in the 142 Lean files (comments excluded) | 0 |
-| Final build `build_final`: modules with exit code 0 | 142/142 |
-| Compiler output (errors or warnings) of the 139 library modules | none (non-empty outputs: `PaperIVCheck_AxNoNamedInput.out`, `PaperIVCheck_AxPaperIV.out`, `PaperIVCheck_AxThm13Ext.out`, the `#print axioms` output) |
-| `#print axioms` lines in the 3 check modules within `[propext, Classical.choice, Quot.sound]` (exactly these three: 251; a proper subset or none: 20) | 271/271 |
-| Lean files whose SHA-256 equals the hash recorded by the build (`build_final/SOURCES.sha256`) | 142/142 |
+| Forbidden tokens (`sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`) in the 144 Lean files (comments excluded) | 0 |
+| Final build `build_final`: modules with exit code 0 | 144/144 |
+| Compiler output (errors or warnings) of the 140 library modules | none (non-empty outputs: `PaperIVCheck_AxEveryField.out`, `PaperIVCheck_AxNoNamedInput.out`, `PaperIVCheck_AxPaperIV.out`, `PaperIVCheck_AxThm13Ext.out`, the `#print axioms` output) |
+| `#print axioms` lines in the 4 check modules within `[propext, Classical.choice, Quot.sound]` (exactly these three: 259; a proper subset or none: 21) | 280/280 |
+| Lean files whose SHA-256 equals the hash recorded by the build (`build_final/SOURCES.sha256`) | 144/144 |
 | Internal paths or host names anywhere in the release | 0 |
 
 ## Byte identity
 
-- (a) Unchanged from the released version-2 tree (10.5281/zenodo.25539230): 139/139 files byte-identical (no version-2 file changed or missing).
-- (b) No new included files; the files included from the Paper VII Lean record v2 (10.5281/zenodo.25511722) are those of version 2, unchanged.
-- (c) New files: `PaperIV/CdqRem.lean`, `PaperIV/ExtField.lean`, `PaperIVCheck/AxThm13Ext.lean`.
-- Check modules: the check modules of versions 1 and 2 are unchanged (in (a)); the new check module is in (c).
+- (a) Unchanged from the released version-3 tree (10.5281/zenodo.25544201): 142/142 files byte-identical (no version-3 file changed or missing).
+- (b) No new included files; the files included from the Paper VII Lean record v2 (10.5281/zenodo.25511722) are those of version 3, unchanged.
+- (c) New files: `PaperIV/EveryField.lean`, `PaperIVCheck/AxEveryField.lean`.
+- Check modules: the check modules of versions 1–3 are unchanged (in (a)); the new check module is in (c).
 
 The files included from the Paper VII Lean record, version 2 (Zenodo `10.5281/zenodo.25511722`), with the path of
 the identical file there:
@@ -69,7 +69,7 @@ the identical file there:
 | `lean/PaperVII/PaperIIIBase.lean` | `9b777fc4f9358a98cf982936bceb840409ea16742f92ac5921bb9bb281e459e1` |
 | `lean/PaperVII/Statements.lean` | `6089b305022fe3ebefb2081eb3d5a1f4d84c5a65a46d239165d3b15acc71ec19` |
 
-## Lean sources (29720 lines)
+## Lean sources (29950 lines)
 
 | File | Lines | SHA-256 |
 |---|---:|---|
@@ -160,6 +160,7 @@ the identical file there:
 | `lean/PaperIV/AnyFieldSR.lean` | 47 | `38d41ee587740aea5238cc2c57bdf3d5eb02cea76a739dae3efa9b5f4aafbbf2` |
 | `lean/PaperIV/Cdq.lean` | 217 | `e9434abf7b15cb0ee9d132faa278f3e9d90db10493cbf86f64652f539d9e6ec4` |
 | `lean/PaperIV/CdqRem.lean` | 243 | `2012650f891e43e35deb1ad7cc88efb7095bc7f985c8fc200a8d1e2152f66c89` |
+| `lean/PaperIV/EveryField.lean` | 212 | `8bf74b43ec65706e78623393438081b6b8df6689180bf12786a135fbe6b181b4` |
 | `lean/PaperIV/ExtField.lean` | 277 | `2d5e29a1e96ada4de9dcab0e0493ddfeb0b55f5b8039f24267dcdae1eab71cc4` |
 | `lean/PaperIV/H12.lean` | 290 | `20e972df7f2a8eb9003692529170c6f752e34ef6d8b6b98b9beb3d9a67ab53dc` |
 | `lean/PaperIV/M9.lean` | 107 | `c94de6052c46df4b3ada6eecb435690a2490ee34fbe56c54e7252207543e2318` |
@@ -186,6 +187,7 @@ the identical file there:
 | `lean/PaperIV/Thm13Part1.lean` | 229 | `7583a7135e339f22e461bf0364a2b2861143f8605c1081f2c4a1f6eb507baaad` |
 | `lean/PaperIV/Thm13Part2.lean` | 346 | `fcc8fa06bc3a2f883bdc129e76f0f6b9820c2e74ee6ae1a2dfbc7d5e04f353c4` |
 | `lean/PaperIV/Thm13Uncond.lean` | 66 | `aa457a1bdef295d7cd68bfbec504f13145f89eb097de31c8f831dbf7ecc4827b` |
+| `lean/PaperIVCheck/AxEveryField.lean` | 18 | `d4a8e0114da0de89df898379ca983f0486df2c9ef715fb22ab3dc88e1badf9e8` |
 | `lean/PaperIVCheck/AxNoNamedInput.lean` | 39 | `a417dbe52c0730053c3bace0fda3ef684f63ba4e410d7a537b7e350889479e7a` |
 | `lean/PaperIVCheck/AxPaperIV.lean` | 224 | `72b2472e020342fd05fc9d5230d8beeaf0b8484c64b907a4e7701a821d8e4efd` |
 | `lean/PaperIVCheck/AxThm13Ext.lean` | 43 | `f52f85b1351cd15dafe1b6117a7ea763b848954d94d69bf370111f8934bfbf12` |

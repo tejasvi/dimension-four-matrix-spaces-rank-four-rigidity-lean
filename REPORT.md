@@ -1,10 +1,10 @@
-# PaperIV Lean record (version 3): declaration map
+# PaperIV Lean record (version 4): declaration map
 
 For each module of `lean/PaperIV/` (in a dependency order): its topic and every declaration, with its
 docstring. "line N" refers to the paper's `main.tex`. See `README.md` for the
 summary by theorem and for the named inputs. Docstrings of version-1 modules describe version 1; where they call an
 item not formalized or a named hypothesis that remains unproved, `PaperIV/NoNamedInput.lean` and `PaperIV/AnyFieldSR.lean` (version 2)
-supersede them. The last two sections, `PaperIV/ExtField.lean` and `PaperIV/CdqRem.lean`, are new in version 3; they
+supersede them. The sections `PaperIV/ExtField.lean` and `PaperIV/CdqRem.lean` are new in version 3, and the last section, `PaperIV/EveryField.lean`, in version 4; they
 supersede the module docstrings of `Cdq.lean` (the remainder "recorded only as `o(q^{-1})`") and `Table2.lean`
 ("Not formalized: the partition-rank inequalities …"), which describe versions 1–2.
 
@@ -406,3 +406,17 @@ The modules included from the Paper VII Lean record (`lean/PaperIII`, `lean/Pape
 | `PaperIV.CMZ_rem` | theorem | **`C^{MZ}_d(q) = 2^d + d 2^d (2^d − 2)/q + O_d(q^{-2})`** (`main.tex` line 524), for the constant of [MZ26, Lemma 5.6]: for every `d` there are `K` and `q₀` such that `\|C^{MZ}_d(q) − (2^d + d 2^d (2^d − 2)/q)\| ≤ K / q²` for all `q ≥ q₀`. |
 | `PaperIV.Cdq_isBigO` | theorem | `Cdq_rem` in `IsBigO` form: `C_d(q) − (2^d + d 2^{d−1}(2^d − 2)/q) = O(q^{-2})` as `q → ∞`. |
 | `PaperIV.CMZ_isBigO` | theorem | `CMZ_rem` in `IsBigO` form: `C^{MZ}_d(q) − (2^d + d 2^d (2^d − 2)/q) = O(q^{-2})` as `q → ∞`. |
+
+## `PaperIV/EveryField.lean`: The exact values of Theorem 1.2(2) over every field (`main.tex` lines 113–120)
+
+| Declaration | Kind | Docstring |
+|---|---|---|
+| `PaperIV.bc_span` | theorem | Base change of a span: `(span_F S)_K = span_K (S mapped into K)`. |
+| `PaperIV.bc_dsum` | theorem | Base change of a direct sum: `(L₁ ⊕ L₂)_K = (L₁)_K ⊕ (L₂)_K`. |
+| `PaperIV.crk_bc_spanM` | theorem | For an `ℳ₁`-matrix `M` over `F`, the span of its coefficient matrices has `crk = CR(M)` over `F̄`. |
+| `PaperIV.wit_dim3` | theorem | **The spaces `L_r` over every field**: a space over `F` with `crk = r` over `F̄` and `ncrk = ⌊3r/2⌋`. |
+| `PaperIV.crk_bc_Xsp` | theorem | **`X(2, 5)` over every field**: `crk = 6` over `F̄` (and `ncrk = 10`, `ncrk_Xsp`). |
+| `PaperIV.MF` | def | `M(r)` over a field `F` (the per-field reading of Theorem 1.2(2), lines 117–120): the largest `ncrk_F(L)` over matrix spaces `L ⊆ Mat_{m×n}(F)` (index types in `Type`) whose commutative rank over `F̄` is `r`. |
+| `PaperIV.MF_eq` | theorem | `MF F r = s` from an upper bound for every space and a witness. |
+| `PaperIV.MF_ub` | theorem | The upper bound `ncrk_F(L) ≤ H*_12(crk(L_{F̄}))` over every field. |
+| `PaperIV.MF_values` | theorem | **The table of Theorem 1.2(2) over every field** (`main.tex` lines 117–120): for every field `F : Type`, finite or infinite, `M(0), …, M(10)` over `F` are `0, 1, 3, 4, 6, 7, 10, 11, 13, 14, 16`. |
